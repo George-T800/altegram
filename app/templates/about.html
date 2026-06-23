@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}About - ALTEgram{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body p-5">
+                    <h1 class="text-center mb-4">
+                        <i class="bi bi-info-circle about-icon me-2"></i>About ALTEgram
+                    </h1>
+                    <hr>
+                    <p class="lead">
+                        ALTEgram is a full-featured blog application built using modern Python web technologies.
+                    </p>
+                    <h4 class="mt-4">Technologies Used</h4>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i><strong>Flask</strong> - Python web framework</li>
+                        <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i><strong>SQLAlchemy ORM</strong> - Database operations</li>
+                        <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i><strong>SQLite</strong> - Database storage</li>
+                        <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i><strong>Jinja2</strong> - Template engine</li>
+                        <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i><strong>Flask-WTF</strong> - Form handling</li>
+                        <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i><strong>Bootstrap 5</strong> - CSS framework</li>
+                    </ul>
+                    <h4>Features</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>User registration &amp; profiles</li>
+                                <li>Full CRUD for posts</li>
+                                <li>Comment system</li>
+                                <li>Like system</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Post search</li>
+                                <li>Pagination</li>
+                                <li>Profile pictures (URL)</li>
+                                <li>Responsive design</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

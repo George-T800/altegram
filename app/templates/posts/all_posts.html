@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}All Posts - ALTEgram{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-file-text me-2 text-primary"></i>All Posts</h2>
+        <div>
+            <a href="{{ url_for('posts.search') }}" class="btn btn-outline-secondary me-2">
+                <i class="bi bi-search me-1"></i>Search
+            </a>
+            <a href="{{ url_for('posts.create') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>New Post
+            </a>
+        </div>
+    </div>
+
+    {% if posts.items %}
+        <div class="row">
+            {% for post in posts.items %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    {% include 'components/post_card.html' %}
+                </div>
+            {% endfor %}
+        </div>
+        {% with items=posts, endpoint='posts.all_posts', kwargs={} %}
+            {% include 'components/pagination.html' %}
+        {% endwith %}
+    {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-journal-x display-1 text-muted"></i>
+            <h4 class="text-muted mt-3">No posts found</h4>
+            <a href="{{ url_for('posts.create') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>Create First Post
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

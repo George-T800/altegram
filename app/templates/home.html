@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}ALTEgram - Home{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container text-center">
+        <h1><i class="bi bi-journal-richtext me-2"></i>Welcome to ALTEgram</h1>
+        <p class="lead mb-4">Share your thoughts, ideas, and stories with the world</p>
+        <div class="row justify-content-center">
+            <div class="col-md-3 col-6 mb-2">
+                <div class="stat-badge">
+                    <h3>{{ total_posts }}</h3>
+                    <small>Total Posts</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-2">
+                <div class="stat-badge">
+                    <h3>{{ total_users }}</h3>
+                    <small>Registered Users</small>
+                </div>
+            </div>
+        </div>
+        <div class="mt-3">
+            <a href="{{ url_for('posts.create') }}" class="btn btn-light btn-lg me-2">
+                <i class="bi bi-plus-circle me-1"></i>Create Post
+            </a>
+            <a href="{{ url_for('users.register') }}" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-person-plus me-1"></i>Register
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-6">
+            <form action="{{ url_for('posts.search') }}" method="GET" class="d-flex">
+                <input type="text" name="query" class="form-control search-bar me-2"
+                       placeholder="Search posts by title or content...">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <h2 class="mb-4">
+                <i class="bi bi-clock-history me-2 text-primary"></i>Recent Posts
+            </h2>
+
+            {% if posts.items %}
+                <div class="row">
+                    {% for post in posts.items %}
+                        <div class="col-md-6 mb-4">
+                            {% include 'components/post_card.html' %}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% with items=posts, endpoint='main.home', kwargs={} %}
+                    {% include 'components/pagination.html' %}
+                {% endwith %}
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-journal-x display-1 text-muted"></i>
+                    <h4 class="text-muted mt-3">No posts yet</h4>
+                    <p class="text-muted">Be the first to create a post!</p>
+                    <a href="{{ url_for('posts.create') }}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i>Create First Post
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-people me-2 text-primary"></i>Recent Users
+                    </h5>
+                    <hr>
+                    {% if recent_users %}
+                        {% for user in recent_users %}
+                            <a href="{{ url_for('users.profile', user_id=user.id) }}"
+                               class="d-flex align-items-center text-decoration-none mb-3">
+                                <img src="{{ user.profile_picture }}" alt="{{ user.username }}"
+                                     class="rounded-circle me-3 avatar-md"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/40x40.png?text=U'">
+                                <div>
+                                    <strong class="text-dark">{{ user.username }}</strong><br>
+                                    <small class="text-muted">{{ user.post_count() }} posts</small>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No users registered yet.</p>
+                    {% endif %}
+                    <a href="{{ url_for('users.all_users') }}" class="btn btn-outline-primary btn-sm w-100 mt-2">
+                        View All Users
+                    </a>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-lightning me-2 text-warning"></i>Quick Actions
+                    </h5>
+                    <hr>
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('users.register') }}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-person-plus me-1"></i>Register New User
+                        </a>
+                        <a href="{{ url_for('posts.create') }}" class="btn btn-outline-success btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i>Create New Post
+                        </a>
+                        <a href="{{ url_for('posts.search') }}" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-search me-1"></i>Search Posts
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

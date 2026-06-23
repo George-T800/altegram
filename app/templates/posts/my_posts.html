@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}My Posts - BlogHub{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">
+        <i class="bi bi-file-earmark-text"></i> My Posts
+    </h1>
+    <a href="{{ url_for('posts.create_post') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Create New Post
+    </a>
+</div>
+
+{% if posts.items %}
+    {% for post in posts.items %}
+        <div class="card post-card">
+            <div class="card-body">
+                <div class="post-header">
+                    <h4 class="card-title mb-0">
+                        <a href="{{ url_for('posts.post_detail', post_id=post.id) }}" 
+                           style="text-decoration: none; color: #333;">
+                            {{ post.title }}
+                        </a>
+                    </h4>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-light" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('posts.edit_post', post_id=post.id) }}">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('posts.post_detail', post_id=post.id) }}">
+                                <i class="bi bi-eye"></i> View
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><form method="POST" action="{{ url_for('posts.delete_post', post_id=post.id) }}" style="display: inline;">
+                                <button class="dropdown-item text-danger" type="submit" onclick="return confirm('Are you sure?')">
+                                    <i class="bi bi-trash"></i> Delete
+                                </button>
+                            </form></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="post-meta mb-2">
+                    <i class="bi bi-calendar"></i> {{ post.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+                </p>
+
+                {% if post.image_url %}
+                    <img src="{{ post.image_url }}" alt="Post image" class="post-image" style="max-height: 300px;">
+                {% endif %}
+
+                <p class="card-text text-muted">{{ post.description[:300] }}...</p>
+
+                <div class="post-actions">
+                    <a href="{{ url_for('posts.post_detail', post_id=post.id) }}" class="action-btn">
+                        <i class="bi bi-chat-dots"></i> {{ post.get_comment_count() }} Comments
+                    </a>
+                    <button class="action-btn" disabled>
+                        <i class="bi bi-heart"></i> {{ post.get_like_count() }} Likes
+                    </button>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+    {% if posts.pages > 1 %}
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                {% if posts.has_prev %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('posts.my_posts', page=posts.prev_num) }}">Previous</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">Previous</span>
+                    </li>
+                {% endif %}
+
+                {% for page_num in posts.iter_pages() %}
+                    {% if page_num %}
+                        {% if page_num == posts.page %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ page_num }}</span>
+                            </li>
+                        {% else %}
+                            <li class="page-item">
+                                <a class="page-link" href="{{ url_for('posts.my_posts', page=page_num) }}">{{ page_num }}</a>
+                            </li>
+                        {% endif %}
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if posts.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('posts.my_posts', page=posts.next_num) }}">Next</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">Next</span>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+            <h5 class="mt-3">No posts yet</h5>
+            <p class="text-muted">Create your first post to get started!</p>
+            <a href="{{ url_for('posts.create_post') }}" class="btn btn-primary mt-3">
+                <i class="bi bi-plus-circle"></i> Create Post
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+

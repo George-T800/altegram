@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('main.home') }}">
+            <i class="bi bi-journal-richtext me-2"></i>ALTEgram
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.home') }}">
+                        <i class="bi bi-house me-1"></i>Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('posts.all_posts') }}">
+                        <i class="bi bi-file-text me-1"></i>All Posts
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('users.all_users') }}">
+                        <i class="bi bi-people me-1"></i>Users
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('posts.search') }}">
+                        <i class="bi bi-search me-1"></i>Search
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('users.register') }}">
+                        <i class="bi bi-person-plus me-1"></i>Register
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-outline-light btn-sm ms-2 px-3" href="{{ url_for('posts.create') }}">
+                        <i class="bi bi-plus-circle me-1"></i>New Post
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
